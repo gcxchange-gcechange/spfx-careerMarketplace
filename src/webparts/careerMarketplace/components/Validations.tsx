@@ -43,14 +43,14 @@ export const validateEmpty = (value: string, fieldName: string, language:string)
     } else if (value.length > 255 && titleMaxCharFields.includes(fieldName)) {
         return (
              <div aria-live="polite" id={`${fieldName}-error`} className={styles.errorLine}>
-                <p style={{margin: '0px', fontWeight: '700'}}>{localizedMaxChar}</p>
+                <p style={{margin: '0px', fontWeight: '700', color:'rgb(164, 38, 44)'}}>{localizedMaxChar}</p>
             </div>
         )
     }
     else if (value.length > 10000 && descriptionMaxCharFields.includes(fieldName)) {
         return (
              <div aria-live="polite" id={`${fieldName}-error`} className={styles.errorLine}>
-                <p style={{margin: '0px', fontWeight: '700'}}>{localizedMaxChar}</p>
+                <p style={{margin: '0px', fontWeight: '700', color:'rgb(164, 38, 44)'}}>{localizedMaxChar}</p>
             </div>
         )
     }
