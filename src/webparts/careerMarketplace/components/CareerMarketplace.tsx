@@ -189,7 +189,13 @@ export default class CareerMarketplace extends React.Component<ICareerMarketplac
         }
       
 
-        if (field.fieldName === "jobTitleEn" || field.fieldName === "jobTitleFr" || field.fieldName === "jobDescriptionEn" || field.fieldName === "jobDescriptionFr") {
+        if (field.fieldName=== "jobDescriptionEn" || field.fieldName === "jobDescriptionFr") {
+           if (value.value.length > 10000 || value.value === '') {
+            checkValues.push({key: field.fieldName, value: value})
+          }
+        }
+
+        if (field.fieldName === "jobTitleEn" || field.fieldName === "jobTitleFr" ) {
           if (value.value.length < 5 || value.value === '') {
             checkValues.push({key: field.fieldName, value: value})
           }
@@ -430,20 +436,17 @@ console.log("BODY", postOptions.body)
 
   public handleOnChangeTextField = (fieldName: any, newValue?: string): void => {
 
-    console.log("EVENT:", fieldName );
-    console.log("NV", newValue)
-
     const eventName = fieldName;
     const value = newValue ?? "";
     const trimmedInputValue = value.trim();
 
-      if (eventName === "jobDescriptionEn" && value === "") {
+      if (eventName === "jobDescriptionEn" && (value === "" || value.length > 10000)) {
         this.setState(prev => ({
           inlineFieldErrors: prev.inlineFieldErrors.includes("jobDescriptionEn")
             ? prev.inlineFieldErrors
             : [...prev.inlineFieldErrors, "jobDescriptionEn"]
         }));
-      } else if (eventName === "jobDescriptionFr" && value === "") {
+      } else if (eventName === "jobDescriptionFr" && value === "" || value.length > 10000) {
         this.setState(prev => ({
           inlineFieldErrors: prev.inlineFieldErrors.includes("jobDescriptionFr")
             ? prev.inlineFieldErrors
@@ -517,7 +520,6 @@ console.log("BODY", postOptions.body)
 
   public handleDropDownItem = (event: any, value: IDropdownOption):void => {
     const valueName= event;
-    console.log("valueNameDD", valueName)
   
 
     const langEvaluationdIds = ['readingEN', 'writtenEN', 'oralEN','readingFR', 'writtenFR', 'oralFR'];
@@ -751,7 +753,7 @@ console.log("BODY", postOptions.body)
 
     item = items;
 
-    // console.log("items", items)
+   
 
    const skillsValues: { value: number, text: string;   }[] = [];
     // const skillsID :any[] =[] 
@@ -826,7 +828,6 @@ console.log("BODY", postOptions.body)
     }
 
     // const matchSecurityField = this.state.security 
-    console.log("ITEM:", item)
 
     this.setState((prevState) => ({
       values: {
@@ -1037,7 +1038,6 @@ console.log("BODY", postOptions.body)
         console.log("Province list does not exist")
       }
       if (region) {
-        console.log("Region List",region)
         const dataResult = region.map((data:any) => ({key: data.Id,  text: this.props.prefLang === 'fr-fr' ? data.NameFr : data.NameEn, provinceId: data.ProvinceId}))
         this.setState({
           region: dataResult

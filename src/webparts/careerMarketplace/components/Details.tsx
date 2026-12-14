@@ -76,7 +76,6 @@ export default class Details extends React.Component<IDetailsProps> {
   const fieldName = event.currentTarget.name;
   const value = newValue ?? "";
 
-  console.log("FIELDNAME", fieldName)
 
   // Update field dynamically
   this.props.handleOnChange(fieldName, value)
@@ -151,7 +150,6 @@ export default class Details extends React.Component<IDetailsProps> {
   public onChangeDropDownItem = (event:React.FormEvent<HTMLDivElement>, option?: IDropdownOption): void => {
 
     const fieldName = event.currentTarget.id.split("-")[0];
-    console.log("FIELDNAME", fieldName)
 
     if (option) {
       this.props.handleDropDownItem(fieldName, option);
