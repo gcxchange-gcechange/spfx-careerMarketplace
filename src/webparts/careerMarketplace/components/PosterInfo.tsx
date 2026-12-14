@@ -48,8 +48,6 @@ export default class PosterInfo extends React.Component<IPosterInfoProps> {
     const selectedOption = option ?? { key: "department-input", text: value ?? "" };
 
 
-    console.log(" value:", selectedOption)
-
       this.props.handleDepartmentField(event, selectedOption);
     
   };

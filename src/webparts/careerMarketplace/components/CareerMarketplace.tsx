@@ -778,6 +778,8 @@ console.log("BODY", postOptions.body)
         
        });
 
+       skillsValues.sort((a,b) => a.text.localeCompare(b.text));
+
     }
 
 
@@ -924,6 +926,7 @@ console.log("BODY", postOptions.body)
 
       GraphService._sets(parameters[0], this.props).then(async (data: any) => {
 
+
         const processLabels = (dataIndex: number):any[] => {
             return data[dataIndex].flatMap((items: any) =>
             items.labels.map((item: any) => ({
@@ -942,6 +945,7 @@ console.log("BODY", postOptions.body)
 
         const getJobTypeLabels = processLabels(0);
         const getProgramAreaLabels = processLabels(1);
+
     
         this.setState({
           jobType: filterByLanguage(getJobTypeLabels),
@@ -971,8 +975,7 @@ console.log("BODY", postOptions.body)
       const province =  await this._sp.web.lists.getByTitle('Province').items();
       const region =  await this._sp.web.lists.getByTitle('Region').items();
 
- 
-      
+
 
       if (skillsData.length !== 0) {
         this.setState({
@@ -1005,7 +1008,7 @@ console.log("BODY", postOptions.body)
       }
             
       if (workArrangment) {
-        const dataResult = workArrangment.map((data:any) => ({key: data.Id,  text: this.props.prefLang === 'fr-fr' ? data.NameFr: data.NameEn}))
+        const dataResult = workArrangment.map((data:any) => ({key: data.Id,  text: this.props.prefLang === 'fr-fr' ? data.NameFr: data.NameEn})).sort((a, b) => a.text.localeCompare(b.text, this.props.prefLang === 'fr-fr' ? 'fr' : 'en'));
         this.setState({
           wrkArrangement: dataResult
         })

@@ -425,7 +425,7 @@ export default class Details extends React.Component<IDetailsProps> {
           id={"jobType"}
           name={"jobType"}
           title={this.strings.job_Type}
-          options={[{ key: "0", text: `--${this.strings.select}--` }, ...this.props.jobType,]}
+          options={[{ key: "0", text: `--${this.strings.select}--` }, ...this.props.jobType.sort((a,b) => a.text.localeCompare(b.text)),]}
           onChange={this.onChangeDropDownItem}
           disabled={isReadOnly}
           selectedKey={this.props.values.jobType.Guid}
@@ -444,7 +444,7 @@ export default class Details extends React.Component<IDetailsProps> {
           id={"programArea"}
           name={"programArea"}
           title={this.strings.program_Area}
-          options={[{ key: "0", text: `--${this.strings.select}--` }, ...this.props.programArea,]}
+          options={[{ key: "0", text: `--${this.strings.select}--` }, ...this.props.programArea.sort((a,b) => a.text.localeCompare(b.text)),]}
           onChange={this.onChangeDropDownItem}
           disabled={isReadOnly}
           selectedKey={this.props.values.programArea.key}
@@ -626,7 +626,7 @@ export default class Details extends React.Component<IDetailsProps> {
               <Dropdown
                 id={"duration"}
                 aria-labelledby={`${"duration-label"} ${"duration-input-label"}`}
-                options={[{ key: "0", text: `--${this.strings.select}--` }, ...this.props.duration,]}
+                options={[{ key: "0", text: `--${this.strings.select}--` }, ...this.props.duration.sort((a,b) => a.text.localeCompare(b.text)),]}
                 onChange={this.onChangeDropDownItem}
                 selectedKey={this.props.values.duration.key}
                 disabled={durationDisabled}
