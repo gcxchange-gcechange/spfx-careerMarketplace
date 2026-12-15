@@ -175,7 +175,7 @@ export default class Requirements extends React.Component<IRequirementsProps> {
             <ComboBox
                 id={"skills"}
                 aria-labelledby={"skills-label"}
-                options={skillItems}
+                options={skillItems.sort((a,b) => a.text.localeCompare(b.text))}
                 onChange={this.onChangeComboItem}
                 disabled={this.props.currentPage === 4}
                 selectedKey={selectedSkillItems}
