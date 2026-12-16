@@ -87,11 +87,6 @@ export default class Requirements extends React.Component<IRequirementsProps> {
     const filteredCities = this.props.city.filter((item) => item.regionID === this.props.values.region.key);
     const disabledField = this.props.values.languageRequirements[0].language.key !== 3  || this.props.currentPage === 4;
 
-
-    console.log("PROPS-Skills:", this.props.values.skills);
-
-
-
     let selectedSkillItems: any[] = [];
 
     // if (this.props.jobOpportunityId) {
@@ -116,7 +111,6 @@ export default class Requirements extends React.Component<IRequirementsProps> {
         .filter((item: any) => item !== undefined);
     // }
 
-    console.log("selectedSkills", selectedSkillItems);
 
 
 
@@ -139,8 +133,6 @@ export default class Requirements extends React.Component<IRequirementsProps> {
       {key: 2, text: 'C'},
       {key: 3, text: 'E'}
     ]
-
-    console.log("Language", this.props.values.languageRequirements)
 
     return (
       <>
@@ -183,7 +175,7 @@ export default class Requirements extends React.Component<IRequirementsProps> {
             <ComboBox
                 id={"skills"}
                 aria-labelledby={"skills-label"}
-                options={skillItems}
+                options={skillItems.sort((a,b) => a.text.localeCompare(b.text))}
                 onChange={this.onChangeComboItem}
                 disabled={this.props.currentPage === 4}
                 selectedKey={selectedSkillItems}
@@ -221,7 +213,7 @@ export default class Requirements extends React.Component<IRequirementsProps> {
             id={"workArrangment"}
             name={"workArrangment"}
             title={this.strings.work_arrangment}
-            options={[{key:"0", text: `--${this.strings.select}--`}, ...this.props.workArrangment]}
+            options={[{key:"0", text: `--${this.strings.select}--`}, ...this.props.workArrangment.sort((a, b) => (a.text > b.text ? 1 : a.text < b.text ? -1 : 0))]}
             onChange={this.onChangeDropDownItem}
             disabled={this.props.currentPage === 4}
             selectedKey={this.props.values.workArrangment.key}
